@@ -296,6 +296,11 @@ main(void)
         assert(sodium_ip2bin(ip_bytes, "1.2.3.", strlen("1.2.3.")) == -1);
         assert(sodium_ip2bin(ip_bytes, "1..2.3", strlen("1..2.3")) == -1);
         assert(sodium_ip2bin(ip_bytes, "1.2.a.3", strlen("1.2.a.3")) == -1);
+        assert(sodium_ip2bin(ip_bytes, "00.0.0.0", strlen("00.0.0.0")) == -1);
+        assert(sodium_ip2bin(ip_bytes, "01.2.3.4", strlen("01.2.3.4")) == -1);
+        assert(sodium_ip2bin(ip_bytes, "1.02.3.4", strlen("1.02.3.4")) == -1);
+        assert(sodium_ip2bin(ip_bytes, "1.2.003.4", strlen("1.2.003.4")) == -1);
+        assert(sodium_ip2bin(ip_bytes, "::ffff:010.0.0.1", strlen("::ffff:010.0.0.1")) == -1);
         printf("ip2bytes IPv4 invalid: OK\n");
 
         assert(sodium_ip2bin(ip_bytes, "2001:db8:85a3:0:0:8a2e:370:7334", strlen("2001:db8:85a3:0:0:8a2e:370:7334")) == 0);
