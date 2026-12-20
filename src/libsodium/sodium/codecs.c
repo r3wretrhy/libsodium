@@ -369,6 +369,9 @@ parse_ipv4(const char *src, const char *end, unsigned char out[4])
         int          digits = 0;
 
         while (p < end && *p >= '0' && *p <= '9') {
+            if (digits > 0 && val == 0U) {
+                return 0;
+            }
             val = val * 10U + (unsigned int) (*p++ - '0');
             if (++digits > 3 || val > 255U) {
                 return 0;
